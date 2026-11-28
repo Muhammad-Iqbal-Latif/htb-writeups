@@ -9,6 +9,11 @@ flag: REDACTED
 
 # 🛰️ Echoes in Orbit
 
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-Space%20Systems%20%2F%20CCSDS-0ea5e9?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-Telecommand%20Frames%20%7C%20CRC-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
 > **Challenge type:** Space packet crafting, CCSDS, telecommand frames, CRC, stateful command counters  
 > **Target used during solve:** `154.57.164.79:30749`  
 > **Final result:** Solved, flag retrieved but intentionally redacted for write-up quality
@@ -749,12 +754,12 @@ flowchart TD
     A[Connect to TCP service] --> B[Read banner]
     B --> C[Build TC frame VCFC 0]
     C --> D[Embed SpacePacket seq 0]
-    D --> E[Payload 0x00:BEGIN]
-    E --> F[Receive telemetry 0x01:ACK]
+    D --> E["Payload 0x00:BEGIN"]
+    E --> F["Receive telemetry 0x01:ACK"]
     F --> G[Build TC frame VCFC 1]
     G --> H[Embed SpacePacket seq 1]
-    H --> I[Payload 0x02:GETFLAG]
-    I --> J[Receive telemetry 0x03:HTB redacted]
+    H --> I["Payload 0x02:GETFLAG"]
+    I --> J["Receive telemetry 0x03:HTB redacted"]
 ```
 
 ---

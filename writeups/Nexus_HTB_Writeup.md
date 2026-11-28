@@ -1,5 +1,10 @@
 # ⚡ Nexus, Hack The Box Writeup
 
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Focus](https://img.shields.io/badge/Focus-Gitea%20%7C%20Krayin%20RCE%20%7C%20Path%20Traversal-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Completed-22c55e?style=flat-square)
+
 > **Machine:** Nexus  
 > **Platform:** Hack The Box  
 > **Category:** Linux, Web, Source Code Disclosure, Credential Reuse, Authenticated RCE, Git Path Traversal, Privilege Escalation  
@@ -171,7 +176,8 @@ git.nexus.htb
 billing.nexus.htb
 ```
 
-> [!KNOWLEDGE GAP: Vhost Fuzzing]
+> [!NOTE]
+> **🧠 Knowledge Gap: Vhost Fuzzing**  
 > Directory fuzzing tests paths like `/admin`, `/login`, and `/api`.  
 > Vhost fuzzing tests hostnames like `admin.example.htb`, `dev.example.htb`, and `git.example.htb`.  
 > On nginx and Apache, multiple sites can run on the same IP address. The `Host` header decides which site you receive.
@@ -328,7 +334,8 @@ Email:    j.matthew@nexus.htb
 Password: <REDACTED_OLD_DB_PASSWORD>
 ```
 
-> [!KNOWLEDGE GAP: Credential Reuse]
+> [!NOTE]
+> **🧠 Knowledge Gap: Credential Reuse**  
 > Credential reuse means the same password is used across multiple systems. In this machine, a password exposed in a Git `.env` file was reused for a web application account. This is common in real environments and is one of the main reasons secrets must be rotated after exposure.
 
 ---
@@ -451,7 +458,8 @@ The user flag was located at:
 
 Flag value is intentionally redacted.
 
-> [!KNOWLEDGE GAP: Lateral Movement]
+> [!NOTE]
+> **🧠 Knowledge Gap: Lateral Movement**  
 > Lateral movement means moving from one account or context to another. Here, the attacker moved from the web server account `www-data` to the real Linux user `jones` using password reuse.
 
 ---
@@ -571,7 +579,8 @@ The script used file paths directly from the Git tree. It did not sanitize `../`
 
 This created a root file-write primitive.
 
-> [!KNOWLEDGE GAP: Path Traversal in File Sync]
+> [!NOTE]
+> **🧠 Knowledge Gap: Path Traversal in File Sync**  
 > If a program joins a trusted base path with an untrusted filename, it must normalize the final path and confirm that it still starts with the intended base directory. Otherwise, paths like `../../../../etc/passwd` can escape the target directory.
 
 Safe pattern example:

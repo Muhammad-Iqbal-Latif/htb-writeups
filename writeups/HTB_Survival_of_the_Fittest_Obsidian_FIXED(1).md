@@ -19,18 +19,18 @@ vulnerability: "Missing Access Control"
 created: 2026-06-24
 ---
 
-<div class="ctf-hero ctf-pulse">
-  <div class="ctf-title">🦍 HTB Blockchain — Survival of the Fittest 🦾</div>
-  <div class="ctf-subtitle">A beginner-friendly smart contract writeup</div>
-  <div class="ctf-badge-row">
-    <span class="ctf-badge">Solidity 0.8.x</span>
-    <span class="ctf-badge">Foundry cast</span>
-    <span class="ctf-badge danger">Missing Access Control</span>
-    <span class="ctf-badge success">Solved</span>
-  </div>
-</div>
+# 🦍 HTB Blockchain — Survival of the Fittest 🦾
 
-> [!abstract] One-line summary
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-Blockchain%20%2F%20Solidity%200.8.x-7c3aed?style=flat-square)
+![Tooling](https://img.shields.io/badge/Tooling-Foundry%20cast-0ea5e9?style=flat-square)
+![Vulnerability](https://img.shields.io/badge/Vulnerability-Missing%20Access%20Control-ef4444?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
+> A beginner-friendly smart contract writeup
+
+> [!NOTE]
+> **🧭 One-line summary**  
 > The creature trusted the player to choose the damage amount. Instead of punching it 20 times, we read its current `lifePoints`, called `strongAttack(lifePoints)`, killed it instantly, then called `loot()` to drain the target contract balance.
 
 ---
@@ -59,7 +59,8 @@ Exploit path:
 Read contract -> Find strongAttack(damage) -> Choose full damage -> Loot treasure
 ```
 
-> [!danger] Core mistake
+> [!CAUTION]
+> **🚨 Core mistake**  
 > The contract exposed a powerful external function and did not check who was allowed to use it.
 
 ---
@@ -85,7 +86,8 @@ You receive values like this from the challenge connection page:
 | `setupAddress` | Address of the `Setup` contract | No |
 | `RPC_URL` | Server endpoint used by `cast` to talk to the chain | Usually no |
 
-> [!warning] Private key warning
+> [!WARNING]
+> **⚠️ Private key warning**  
 > HTB challenge private keys are temporary. Real wallet private keys must never be pasted into notes, GitHub, screenshots, Discord, or writeups.
 
 ---
@@ -124,7 +126,8 @@ cast send $TARGET "strongAttack(uint256)" 20 \
 
 This creates a real transaction. It must be signed using your private key.
 
-> [!tip] Easy rule
+> [!TIP]
+> **💡 Easy rule**  
 > `cast call` = read.  
 > `cast send` = write/change.
 
@@ -268,7 +271,8 @@ The attacker replies:
 Exactly enough to kill you.
 ```
 
-> [!bug] Vulnerability
+> [!CAUTION]
+> **🐛 Vulnerability**  
 > **Missing Access Control** on `strongAttack(uint256)`.
 
 ---
@@ -310,12 +314,9 @@ Creature is dead.
 
 # 8. Exploit Flow
 
-<div class="ctf-steps">
-  <div class="ctf-step"><span>1</span><strong>Read HP</strong><small>call lifePoints()</small></div>
-  <div class="ctf-step"><span>2</span><strong>Attack</strong><small>send strongAttack(HP)</small></div>
-  <div class="ctf-step"><span>3</span><strong>Loot</strong><small>send loot()</small></div>
-  <div class="ctf-step"><span>4</span><strong>Verify</strong><small>call isSolved()</small></div>
-</div>
+| 1️⃣ Read HP | 2️⃣ Attack | 3️⃣ Loot | 4️⃣ Verify |
+|---|---|---|---|
+| `call lifePoints()` | `send strongAttack(HP)` | `send loot()` | `call isSolved()` |
 
 ```mermaid
 sequenceDiagram
@@ -583,11 +584,13 @@ Main lesson:
 
 # 16. Memory Hook
 
-<div class="ctf-card ctf-pulse">
-  <div class="ctf-card-title">The creature made one fatal mistake</div>
-  <pre>How hard do you want to hit?</pre>
-  <pre>Exactly enough to kill you.</pre>
-</div>
+> [!IMPORTANT]
+> **🎯 The creature made one fatal mistake**
+>
+> ```text
+> How hard do you want to hit?
+> Exactly enough to kill you.
+> ```
 
 ---
 
@@ -699,7 +702,8 @@ Therefore: strongAttack(lifePoints), then loot().
 
 # Final Takeaway
 
-> [!success] Remember this
+> [!TIP]
+> **✅ Remember this**  
 > The creature did not lose because of cryptography. It lost because it trusted the attacker to choose the damage amount.
 
 ```text

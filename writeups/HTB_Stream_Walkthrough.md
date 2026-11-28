@@ -14,8 +14,6 @@ tags:
   - privilege-escalation
   - java-heapdump
   - systemd
-cssclasses:
-  - htb-stream-writeup
 platform: "Hack The Box"
 machine: "Stream"
 os: "Linux"
@@ -26,17 +24,25 @@ last_known_ip: "10.129.14.65"
 
 # 🛫 HTB Stream
 
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Stack](https://img.shields.io/badge/Stack-Spring%20Boot%20%7C%20Kafka%20%7C%20ClickHouse%20%7C%20FastAPI-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
+
 > **From XML parsing and leaked secrets to a root-executed Kafka quarantine handler**
 >
 > *A practical Linux exploitation walkthrough featuring Spring Boot, ClickHouse, Kafka, XXE, credential exposure, and a systemd trust-boundary failure.*
 
-> [!success] ✅ MACHINE COMPLETE
+> [!TIP]
+> **✅ MACHINE COMPLETE**  
 > **Initial access:** `svc-infra` via SSH  
 > **Privilege escalation:** ClickHouse administrator file write → root-owned Kafka DLQ drainer  
 > **Flags:** `user.txt` ✅ · `root.txt` ✅  
 > **Last target IP:** `10.129.14.65` (HTB IPs change when a machine is restarted)
 
-> [!abstract] 🧭 At a glance
+> [!NOTE]
+> **🧭 At a glance**
+>
 > | Item | Finding |
 > | :--- | :--- |
 > | Machine | **Stream** |
@@ -50,7 +56,8 @@ last_known_ip: "10.129.14.65"
 > | Initial account | `svc-infra` |
 > | Final vulnerability | **Root executes a Python formatter writable via a privileged ClickHouse account** |
 
-> [!warning] Scope and accuracy
+> [!WARNING]
+> **⚠️ Scope and accuracy**  
 > These notes document a completed **authorized Hack The Box lab**. Commands, accounts, and flags come from the recorded session. The IP changed from `10.129.13.198` to `10.129.14.65` after the machine was restarted. A few initial-discovery commands are presented as *reproducible examples*, not claimed to be the exact original commands.
 
 ---
@@ -102,7 +109,8 @@ flowchart TD
 | `127.0.0.1:9094` | Kafka SASL_PLAINTEXT listener | Its JAAS configuration leaked a reused password |
 | `127.0.0.1:9000` | ClickHouse native protocol | Used by `clickhouse-client` on the machine |
 
-> [!info] 🧩 Why virtual hosts matter
+> [!NOTE]
+> **🧩 Why virtual hosts matter**  
 > A single open port can host multiple applications selected by the HTTP **Host** header. Checking only `http://IP/` would miss important behavior at `api.htb-airport.htb` and `db.htb-airport.htb`.
 
 The following is an **example** of mapping the hostnames when the machine is running at the last observed address:
@@ -163,7 +171,8 @@ python3 spring_heapdumper.py -f /tmp/heapdump.hprof -t1 > /tmp/heap-t1.txt
 python3 spring_heapdumper.py -f /tmp/heapdump.hprof -t2 > /tmp/heap-t2.txt
 ```
 
-> [!important] 🔑 Credential recovered
+> [!IMPORTANT]
+> **🔑 Credential recovered**  
 > **Account:** `svc_events`  
 > **Password:** `Yl4aCgh4y2PnU`  
 > **Additional clue:** `jdbc:h2:mem:terminaldb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1`
@@ -187,7 +196,8 @@ The account's effective grants were restricted to:
 GRANT SELECT, INSERT ON partner_feed.* TO svc_events
 ```
 
-> [!note] Why this account was still valuable
+> [!NOTE]
+> **Why this account was still valuable**  
 > `svc_events` could not run arbitrary ClickHouse operations or write files, but it could read the **pipeline metadata and parsed flight records**. That was enough to reveal the Kafka-based application architecture and support verification of the XXE vulnerability.
 
 ---
@@ -234,7 +244,8 @@ flowchart LR
     T --> F["Quarantine formatter"]
 ```
 
-> [!tip] 🔍 Generalizable lesson
+> [!TIP]
+> **🔍 Generalizable lesson**  
 > Kafka engine table definitions, materialized views, and service configuration can reveal the **data flow**, the **topic names**, and the **trust boundaries** without brute-forcing application routes.
 
 ---
@@ -290,7 +301,8 @@ The entity would be referenced inside an accepted field such as:
 </LegData>
 ```
 
-> [!warning] Reproduction detail
+> [!WARNING]
+> **Reproduction detail**  
 > The snippets above illustrate the exploit mechanism, **not a complete verified AIDX payload**. In the actual lab, a working local script, `/tmp/readfile.py`, constructed valid submissions, waited for Kafka processing, and extracted the expanded text from ClickHouse's `event` JSON. This avoids inventing a full request body that was not preserved in the transcript.
 
 ### Confirmed reads using the working script
@@ -320,7 +332,8 @@ ProtectHome=true
 ReadWritePaths=/opt/aidx-pipeline
 ```
 
-> [!danger] ⚠️ Important limitation
+> [!CAUTION]
+> **⚠️ Important limitation**  
 > **XXE did not equal unrestricted filesystem access.** `ProtectHome=true` prevented the worker from reading `/home/martin_cole/user.txt` or `/root/root.txt`. This is why attempting to fetch the flags directly through XXE failed.
 
 ---
@@ -363,7 +376,8 @@ listener.name.sasl_plaintext.plain.sasl.jaas.config=org.apache.kafka.common.secu
   user_svc_infra="Ny2hdpme$bwT3";
 ```
 
-> [!success] 🔑 Initial SSH foothold
+> [!TIP]
+> **🔑 Initial SSH foothold**  
 > Kafka SASL identity: `svc_infra` (underscore)  
 > Linux identity: `svc-infra` (hyphen)  
 > Reused password: `Ny2hdpme$bwT3`
@@ -454,7 +468,8 @@ subprocess.run([
 ], check=False)
 ```
 
-> [!danger] Two distinct weaknesses in the same root script
+> [!CAUTION]
+> **Two distinct weaknesses in the same root script**  
 > **1. Code trust boundary:** Root executes a Python formatter stored in ClickHouse's `user_files` area.  
 > **2. Secret exposure:** Root passes the `default` ClickHouse account's password as a **command-line argument**. The script reads that password from a root-only file, but the launched process can briefly expose it.
 
@@ -505,7 +520,8 @@ LOG-END-OFFSET  20
 LAG             0
 ```
 
-> [!tip] What `LAG = 0` means
+> [!TIP]
+> **What `LAG = 0` means**  
 > The group's committed offset matched the end of the topic. No unconsumed messages were waiting at the time of the check. **“No active members” was normal** because the timer starts a short-lived consumer rather than a continuously running one.
 
 **Crucially:** The drainer's `_record(...)` is called once per consumed message, even when the payload is not valid XML. Direct DLQ messages therefore create repeated opportunities to observe the root-owned ClickHouse client.
@@ -558,7 +574,8 @@ The DLQ timer's next run can be checked without guessing:
 systemctl list-timers aidx-dlq-drainer.timer --no-pager
 ```
 
-> [!success] 🎯 Password captured
+> [!TIP]
+> **🎯 Password captured**  
 > At `09:01:44` UTC, the monitor caught a root-owned ClickHouse client **before its arguments were masked**:
 >
 > ```text
@@ -568,7 +585,8 @@ systemctl list-timers aidx-dlq-drainer.timer --no-pager
 > **Username:** `default`  
 > **Password:** `N3v3rs33nD4T4`
 
-> [!warning] Timing matters
+> [!WARNING]
+> **Timing matters**  
 > This was not guaranteed on the first attempt. Earlier polling with `ps` or Python either missed the password or saw a blank argument. `pspy -i 1` finally captured several executions before masking. This technique relies on **process creation timing**, not brute-forcing or bypassing the protected password file.
 
 ---
@@ -621,14 +639,16 @@ That matters because **the root drainer unconditionally executes this formatter 
 | `clickhouse local` as `svc-infra` | Local Linux account `svc-infra` | Could write `/tmp`, **not** `/var/lib/clickhouse` |
 | `clickhouse-client` as `default` | ClickHouse **server** handles the file operation | **Can write under its protected `user_files` directory** |
 
-> [!important] 🔓 The real missing link
+> [!IMPORTANT]
+> **🔓 The real missing link**  
 > The breakthrough was **not** another Linux filesystem bypass. It was recovering credentials for a ClickHouse account that already had permission to make the **server** write into its own `user_files` directory.
 
 ---
 
 ## 10 · 👑 Root execution through the quarantine formatter
 
-> [!danger] ⚠️ Live-file modification
+> [!CAUTION]
+> **⚠️ Live-file modification**  
 > The following is the **verified HTB exploitation sequence**. It modifies a production-like application file *within this lab*. Back up the original and restore it after capturing the flags. Do not run these commands against systems outside your authorization.
 
 ### A. Back up the original Python formatter
@@ -708,7 +728,9 @@ cat /tmp/stream_flags.txt
 
 The initial check returned “No such file or directory” because the timer hadn't run yet. A subsequent check, after it fired, returned both flags.
 
-> [!success] 🏁 Captured flags
+> [!TIP]
+> **🏁 Captured flags**
+>
 > ```text
 > /home/martin_cole/user.txt: e68e63dd4df08079f4461d9742ebd9ff
 > /root/root.txt: 5ae6118887c5505e58436bbae40c181e
@@ -742,7 +764,8 @@ import sys
 def main():
 ```
 
-> [!warning] Session note
+> [!WARNING]
+> **Session note**  
 > The transcript **confirms the flag capture**, but does **not** show the restoration command being executed. Run the restoration command on the active lab instance if you have not done so already. Do not describe the environment as restored until you verify it.
 
 ---
@@ -765,7 +788,8 @@ Understanding the unsuccessful tests is part of understanding the box.
 | `pspy` with too little monitoring time | No useful event | The timer runs roughly every two minutes |
 | Searching unrelated library files | Lots of noise | Follow actual service metadata and known paths |
 
-> [!quote] The turning point
+> [!NOTE]
+> **💬 The turning point**  
 > **We did not need to escalate the `svc_events` account. We needed to notice that a *different*, more privileged ClickHouse account was already used by the root drainer—and that its password was briefly visible in process arguments.**
 
 ---
@@ -804,7 +828,8 @@ No single issue needed to defeat every defense. The **chain connected the domain
 
 ## 13 · 🛡️ Defensive takeaways
 
-> [!tip] 🔒 How to prevent this attack chain
+> [!TIP]
+> **🔒 How to prevent this attack chain**  
 > **Disable dangerous XML entity behavior.** Avoid loading external DTDs and resolving entities for untrusted XML.  
 > **Restrict sensitive Actuator endpoints.** A heap dump must not be exposed anonymously.  
 > **Use unique secrets per identity.** Kafka SASL credentials should not double as SSH passwords.  
@@ -817,11 +842,13 @@ No single issue needed to defeat every defense. The **chain connected the domain
 
 ## 🏁 Final recap
 
-> [!success] The full chain in one sentence
+> [!TIP]
+> **The full chain in one sentence**  
 > **Exposed Java heap dump → ClickHouse metadata → XXE → Kafka SASL credential → SSH as `svc-infra` → root-owned DLQ timer → observe ClickHouse `default` password in process arguments → server-side `file()` overwrite → trigger DLQ → root executes our Python → both flags captured.**
 
 **The lesson from Stream:** *Understand what each service trusts, who owns the data it processes, and which security boundary is crossed when that data becomes executable code.*
 
 ---
 
-<small>**Lab provenance:** Prepared from the commands, configuration files, tool output, and confirmed flags observed during the completed Hack The Box Stream session on 11 October 2026. This note intentionally distinguishes confirmed facts from illustrative command examples.</small>
+> [!NOTE]
+> **📋 Lab provenance:** Prepared from the commands, configuration files, tool output, and confirmed flags observed during the completed Hack The Box Stream session on 11 October 2026. This note intentionally distinguishes confirmed facts from illustrative command examples.

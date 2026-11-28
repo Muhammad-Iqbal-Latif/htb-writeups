@@ -1,5 +1,11 @@
 # IQBAL//SEC — Complete Project Source
-This document contains the complete contents of every text/code file in the rebuilt project. The binary CV is included in the ZIP at `public/Muhammad-Iqbal-Latif-CV.pdf`. The previous unused `components/TiltCard.tsx` file was removed.
+
+![Project](https://img.shields.io/badge/Project-IQBAL%2F%2FSEC%20Portfolio-7c3aed?style=flat-square)
+![Stack](https://img.shields.io/badge/Stack-Next.js%2016%20%7C%20React%2019%20%7C%20TypeScript%20%7C%20CSS-0ea5e9?style=flat-square)
+
+> [!NOTE]
+> **📦 Project Source Archive**  
+> This document contains the complete contents of every text/code file in the rebuilt project. The binary CV is included in the ZIP at `public/Muhammad-Iqbal-Latif-CV.pdf`. The previous unused `components/TiltCard.tsx` file was removed.
 
 ## `.env.example`
 
@@ -22,7 +28,7 @@ out/
 
 ## `README.md`
 
-```markdown
+````markdown
 # IQBAL//SEC — Horizontal Cyber Portfolio
 
 A chaptered, purple-native cyber-security portfolio built with Next.js 16, React 19, TypeScript, Motion, React Three Fiber, and plain CSS.
@@ -66,7 +72,7 @@ npm run build
 ## Deployment
 
 Set `NEXT_PUBLIC_SITE_URL` to the deployed origin and deploy to Vercel. The App Router metadata, manifest, local fonts, Open Graph image, and downloadable CV are already included.
-```
+````
 
 ## `app/globals.css`
 

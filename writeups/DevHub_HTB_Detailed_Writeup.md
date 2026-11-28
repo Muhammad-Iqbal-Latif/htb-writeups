@@ -1,16 +1,23 @@
-# Hack The Box — DevHub Writeup
+# 🛠️ Hack The Box — DevHub Writeup
+
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Difficulty](https://img.shields.io/badge/Difficulty-Medium-f97316?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-MCPJam%20RCE%20%7C%20Jupyter%20%7C%20Local%20API-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
 
 > **Difficulty:** Medium  
 > **Target:** `10.129.245.216`  
 > **Hostname:** `devhub.htb`  
 > **Platform:** Linux  
-> **Primary themes:** Exposed developer tooling, MCP RCE, Jupyter token leakage, local API abuse, private SSH key disclosure  
->
-> **Flag handling:** Flag values are intentionally **redacted** for writeup hygiene. The exact commands used to read them are included.
+> **Primary themes:** Exposed developer tooling, MCP RCE, Jupyter token leakage, local API abuse, private SSH key disclosure
+
+> [!IMPORTANT]
+> **🚩 Flag handling:** Flag values are intentionally **redacted** for writeup hygiene. The exact commands used to read them are included.
 
 ---
 
-## Contents
+## 📋 Contents
 
 1. [Executive Summary](#1-executive-summary)
 2. [Attack Path Diagram](#2-attack-path-diagram)
@@ -62,7 +69,7 @@ flowchart TD
     C --> D[Exploit /api/mcp/connect]
     D --> E[Shell as mcp-dev]
     E --> F[Enumerate local ports]
-    F --> G[JupyterLab on 127.0.0.1:8888]
+    F --> G["JupyterLab on 127.0.0.1:8888"]
     G --> H[Token leaked in ps auxww]
     H --> I[Jupyter API code execution]
     I --> J[Shell as analyst]
@@ -1177,5 +1184,6 @@ This machine is a strong example of a modern internal-tool chain:
 Exposed developer tool -> RCE -> local service discovery -> token leakage -> user pivot -> root API abuse -> private key dump
 ```
 
-The main lesson is simple: the externally exposed service was only the start. The real compromise came from carefully reading local processes, local ports, and source code.
+> [!TIP]
+> **💡 Key takeaway:** The main lesson is simple: the externally exposed service was only the start. The real compromise came from carefully reading local processes, local ports, and source code.
 

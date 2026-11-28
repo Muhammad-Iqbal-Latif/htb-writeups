@@ -1,4 +1,10 @@
-# Hack The Box — Kobold (Easy) Writeup
+# 🐉 Hack The Box — Kobold (Easy) Writeup
+
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux%20(Ubuntu%2024.04.4%20LTS)-0ea5e9?style=flat-square&logo=ubuntu&logoColor=white)
+![Difficulty](https://img.shields.io/badge/Difficulty-Easy-22c55e?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-MCPJam%20%7C%20PrivateBin%20%7C%20Docker%20Socket-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
 
 > **Author:** Muhammad Iqbal  
 > **Platform:** Hack The Box  
@@ -10,7 +16,7 @@
 
 ---
 
-## Executive Summary
+## 📌 Executive Summary
 
 Kobold exposed a small public-facing web footprint on ports `80` and `443`. The main site was only a static landing page, but its TLS certificate contained a wildcard entry for `*.kobold.htb`, which led to virtual-host enumeration. This revealed `mcp.kobold.htb`, hosting **MCPJam Inspector**.
 
@@ -22,7 +28,7 @@ From the container, `/srv/cfg/conf.php` was readable and contained credentials f
 
 ---
 
-## Attack Chain Overview
+## 🗺️ Attack Chain Overview
 
 | Stage | Technique | Result |
 |---|---|---|
@@ -703,7 +709,7 @@ Impact:
 
 ---
 
-## Remediation Notes
+## 🛡️ Remediation Notes
 
 | Issue | Recommended Fix |
 |---|---|
@@ -717,7 +723,7 @@ Impact:
 
 ---
 
-## Final Notes
+## 🏁 Final Notes
 
 Kobold was a clean multi-stage web-to-root chain. The box rewarded careful enumeration more than brute forcing. The key pivot points were:
 
@@ -727,4 +733,5 @@ Kobold was a clean multi-stage web-to-root chain. The box rewarded careful enume
 4. Using PrivateBin's configuration and template behavior to pivot into the container.
 5. Leveraging Arcane's Docker socket access for root.
 
-The final root compromise was achieved through Docker filesystem mounting, confirming complete control over the host.
+> [!TIP]
+> **✅ Rooted:** The final root compromise was achieved through Docker filesystem mounting, confirming complete control over the host.

@@ -1,4 +1,9 @@
-# Hack The Box Fortress: Akerva - Full Writeup
+# 🏰 Hack The Box Fortress: Akerva - Full Writeup
+
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box%20Fortress-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Flags](https://img.shields.io/badge/Flags-8%20%2F%208%20Captured-22c55e?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
 
 > **Target:** `10.13.37.11`  
 > **Hostname used:** `akerva.htb`  
@@ -8,7 +13,7 @@
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 1. [Overview](#overview)
 2. [Attack Chain Summary](#attack-chain-summary)
@@ -70,7 +75,7 @@ flowchart TD
     A --> D[SNMP UDP 161]
     D --> E[Process Args Leak]
     E --> F[backup_every_17minutes.sh Path + Flag]
-    F --> G[HTTP Verb Tampering: GET 401, POST 200]
+    F --> G["HTTP Verb Tampering: GET 401, POST 200"]
     G --> H[Backup Script Source]
     H --> I[Predict Backup Timestamp]
     I --> J[Download /backups/backup_YYYYMMDDHHMMSS.zip]
@@ -1435,12 +1440,13 @@ chmod +x dcr
 
 ---
 
-## Final Result
+## 🏁 Final Result
 
-Akerva was fully completed with all 8 flags found and root access achieved.
-
-```text
-Root obtained: yes
-All flags found: yes
-Final flag: AKERVA{IKNOOOWVIGEEENERRRE}
-```
+> [!TIP]
+> **Akerva was fully completed with all 8 flags found and root access achieved.**
+>
+> ```text
+> Root obtained: yes
+> All flags found: yes
+> Final flag: AKERVA{IKNOOOWVIGEEENERRRE}
+> ```

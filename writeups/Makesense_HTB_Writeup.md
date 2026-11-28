@@ -1,4 +1,9 @@
-# HTB Makesense Writeup
+# 🧠 HTB Makesense Writeup
+
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Focus](https://img.shields.io/badge/Focus-Internal%20OCR%20%7C%20Port%20Forward%20%7C%20PHP%20RCE-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
 
 > **Platform:** Hack The Box  
 > **Machine:** Makesense  
@@ -9,7 +14,7 @@
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 - [Overview](#overview)
 - [Attack Chain Summary](#attack-chain-summary)

@@ -1,7 +1,13 @@
-# HTB Connected, Full Walkthrough
+# 🔌 HTB Connected, Full Walkthrough
 
-> [!important]
-> **Flags are intentionally redacted.**  
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![CVE](https://img.shields.io/badge/CVE-2025--57819-ef4444?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-FreePBX%20SQLi%20%7C%20incron%20Privesc-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
+
+> [!IMPORTANT]
+> **🚩 Flags are intentionally redacted.**  
 > This writeup explains the attack chain, commands, reasoning, and troubleshooting without exposing `user.txt` or `root.txt` values.
 
 ```yaml
@@ -19,7 +25,7 @@ Date Completed: 04 July 2026
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 - [1. Executive Summary](#1-executive-summary)
 - [2. Attack Chain Overview](#2-attack-chain-overview)
@@ -129,7 +135,7 @@ ssl-cert: Subject: commonName=pbxconnect
 | FreePBX-like certificate name | Target likely relates to PBX, VoIP, Asterisk, or FreePBX. |
 | CentOS + Apache + PHP | Classic Linux web application stack. |
 
-> [!tip]
+> [!TIP]
 > When Nmap says it did not follow a redirect to a hostname, add that hostname to `/etc/hosts`. Many HTB web boxes rely on virtual hosts.
 
 ---
@@ -201,7 +207,7 @@ The UCP page returned a normal login form and a session cookie:
 Set-Cookie: PHPSESSID=<login-page-session>
 ```
 
-> [!warning]
+> [!WARNING]
 > A `PHPSESSID` is not automatically useful. It only becomes valuable for authenticated exploits if it belongs to a logged-in user.
 
 ---
@@ -253,7 +259,7 @@ The exploit was executed with the UCP session cookie, but the server replied:
 
 That confirmed the cookie was only tied to the login page, not an authenticated FreePBX session.
 
-> [!note]
+> [!NOTE]
 > This was still useful. It proved the endpoint existed, the exploit syntax worked, and the failure was due to authentication, not networking.
 
 ---
@@ -298,7 +304,7 @@ Confirmed:
 tun0 mtu 1200
 ```
 
-> [!tip]
+> [!TIP]
 > If Metasploit says the exploit completed but no session appears, and the payload is staged, MTU can matter. Lowering `tun0` MTU can prevent fragmentation-related payload delivery issues.
 
 ## 6.3 Confirm VPN Route
@@ -447,7 +453,7 @@ cat /home/asterisk/user.txt
 [REDACTED]
 ```
 
-> [!info]
+> [!NOTE]
 > `XdynqWei` was the Meterpreter payload ELF dropped by Metasploit. It was not a directory.
 
 ---
@@ -540,7 +546,7 @@ Output:
 
 The file was world-writable.
 
-> [!danger]
+> [!CAUTION]
 > A root-owned automation watching a file writable by a low-privileged user is a strong privilege escalation signal.
 
 ---

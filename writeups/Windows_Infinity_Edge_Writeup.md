@@ -1,165 +1,32 @@
-<!--
-  HTB Write-up: Window's Infinity Edge
-  Best viewed in Obsidian Reading View, VS Code Markdown Preview, Typora, or any Markdown renderer with Mermaid support.
-  CSS animations are optional visual polish. If your renderer strips <style>, the technical content still remains fully readable.
--->
-
-<style>
-:root {
-  --bg: #0b1020;
-  --panel: #111827;
-  --panel2: #172033;
-  --text: #e5e7eb;
-  --muted: #9ca3af;
-  --cyan: #38bdf8;
-  --green: #22c55e;
-  --yellow: #facc15;
-  --orange: #fb923c;
-  --red: #ef4444;
-  --purple: #a78bfa;
-}
-
-.hero {
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 18px;
-  padding: 24px;
-  margin: 18px 0;
-  background:
-    radial-gradient(circle at top left, rgba(56, 189, 248, 0.20), transparent 35%),
-    radial-gradient(circle at bottom right, rgba(167, 139, 250, 0.18), transparent 40%),
-    linear-gradient(135deg, #0b1020, #111827);
-  color: var(--text);
-  box-shadow: 0 0 35px rgba(56, 189, 248, 0.12);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-  animation: scan 5s infinite;
-}
-
-@keyframes scan {
-  0% { left: -75%; }
-  45% { left: 120%; }
-  100% { left: 120%; }
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin: 3px 5px 3px 0;
-  font-size: 0.85em;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.30);
-  color: #bae6fd;
-}
-
-.flagbox {
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  background: rgba(34, 197, 94, 0.08);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 16px 0;
-  box-shadow: 0 0 26px rgba(34, 197, 94, 0.08);
-  animation: pulse 2.4s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 18px rgba(34, 197, 94, 0.07); }
-  50% { box-shadow: 0 0 32px rgba(34, 197, 94, 0.22); }
-}
-
-.warnbox {
-  border-left: 4px solid var(--orange);
-  background: rgba(251, 146, 60, 0.08);
-  padding: 12px 14px;
-  border-radius: 10px;
-  margin: 14px 0;
-}
-
-.step {
-  border-left: 3px solid var(--cyan);
-  background: rgba(56, 189, 248, 0.06);
-  padding: 12px 14px;
-  margin: 12px 0;
-  border-radius: 8px;
-}
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-  margin: 14px 0;
-}
-
-.kpi {
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
-  padding: 12px;
-  background: rgba(17, 24, 39, 0.85);
-}
-
-.kpi strong {
-  color: var(--cyan);
-}
-
-kbd {
-  background: #111827;
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 5px;
-  padding: 1px 6px;
-}
-</style>
-
-<div class="hero">
-
 # 🪟 Window's Infinity Edge — Hack The Box Write-up
 
-**Category:** Forensics / Malware Traffic Analysis  
-**Artifact:** `windows.pcap` inside password-protected ZIP  
-**Password:** `hackthebox`  
-**Core idea:** The host looked clean because the remaining attacker activity was hidden inside an uploaded ASPX webshell and an encrypted SharPyShell command channel.
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-Forensics%20%2F%20Traffic%20Analysis-0ea5e9?style=flat-square)
+![Topics](https://img.shields.io/badge/Focus-SharPyShell%20%7C%20AES--CBC%20%7C%20Shellcode-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
 
-<span class="badge">PCAP Analysis</span>
-<span class="badge">ASPX Webshell</span>
-<span class="badge">SharPyShell</span>
-<span class="badge">AES-CBC</span>
-<span class="badge">Shellcode</span>
-<span class="badge">XOR Decode</span>
+> **Category:** Forensics / Malware Traffic Analysis  
+> **Artifact:** `windows.pcap` inside password-protected ZIP  
+> **Password:** `hackthebox`  
+> **Core idea:** The host looked clean because the remaining attacker activity was hidden inside an uploaded ASPX webshell and an encrypted SharPyShell command channel.
 
-</div>
+> [!TIP]
+> **✅ Final Flag**
+>
+> ```text
+> HTB{F1n4lly_y0u_cr0ss3d_th3_edg3!}
+> ```
 
-<div class="flagbox">
-
-## ✅ Final Flag
-
-```text
-HTB{F1n4lly_y0u_cr0ss3d_th3_edg3!}
-```
-
-</div>
-
-<div class="warnbox">
-
-## ⚠️ Fake Flag Trap
-
-The challenge contains at least one fake/troll flag:
-
-```text
-HTB{TH1s_1s_N0t_4_TRo11}
-```
-
-This is not the real flag. It appears in decrypted attacker commands and is intentionally placed to make basic `strings | grep HTB` analysis fail.
-
-</div>
+> [!WARNING]
+> **⚠️ Fake Flag Trap**
+>
+> The challenge contains at least one fake/troll flag:
+>
+> ```text
+> HTB{TH1s_1s_N0t_4_TRo11}
+> ```
+>
+> This is not the real flag. It appears in decrypted attacker commands and is intentionally placed to make basic `strings | grep HTB` analysis fail.
 
 ---
 
@@ -206,12 +73,9 @@ Earliest packet time: 2019-11-13 00:57:25.951900
 Latest packet time:   2019-11-13 01:00:10.524919
 ```
 
-<div class="kpi-grid">
-  <div class="kpi"><strong>Packets</strong><br>4,403</div>
-  <div class="kpi"><strong>Duration</strong><br>~164 seconds</div>
-  <div class="kpi"><strong>Size</strong><br>~4.9 MB</div>
-  <div class="kpi"><strong>Traffic Type</strong><br>HTTP webshell channel</div>
-</div>
+| Packets | Duration | Size | Traffic Type |
+|---:|---:|---:|---|
+| `4,403` | `~164 seconds` | `~4.9 MB` | HTTP webshell channel |
 
 The PCAP is small, so the correct strategy is not broad hunting. The correct strategy is to reconstruct the few HTTP streams and inspect the uploaded content.
 

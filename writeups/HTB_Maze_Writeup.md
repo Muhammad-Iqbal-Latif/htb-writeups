@@ -1,5 +1,10 @@
 # 🧩 Hack The Box Challenge Writeup: Maze
 
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-Reverse%20Engineering%20%2F%20Forensics%20%2F%20Crypto-0ea5e9?style=flat-square)
+![Style](https://img.shields.io/badge/Style-Multi--stage%20Puzzle-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
 > **Challenge:** Maze  
 > **Category:** Reverse Engineering / Forensics / Crypto  
 > **Difficulty Style:** Multi-stage puzzle  
@@ -568,7 +573,8 @@ python3 solve_flag.py
 
 ## 🏁 Final Flag
 
-> Publishing note: remove or redact this section before posting a public HTB writeup if the challenge is still active.
+> [!WARNING]
+> **⚠️ Publishing note:** remove or redact this section before posting a public HTB writeup if the challenge is still active.
 
 <details>
 <summary>Click to reveal private solved flag</summary>

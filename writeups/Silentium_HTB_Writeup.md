@@ -23,9 +23,15 @@ attacker_ip: 10.10.14.154
 created: 2026-07-16
 ---
 
-# HTB Silentium — Complete Walkthrough
+# 🤫 HTB Silentium — Complete Walkthrough
 
-> [!danger] Spoiler warning
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Stack](https://img.shields.io/badge/Stack-Flowise%203.0.5%20%7C%20Docker%20%7C%20Gogs-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
+
+> [!CAUTION]
+> **⚠️ Spoiler warning**  
 > This document contains the full exploitation chain, credentials discovered during the lab, and both flags for the Hack The Box machine **Silentium**.
 
 ---

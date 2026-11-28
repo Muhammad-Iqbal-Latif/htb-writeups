@@ -1,129 +1,17 @@
 
-<!--
-  Bedside HTB Complete Walkthrough
-  Best viewed in: Obsidian Reading View, VS Code Markdown Preview, Typora, or any renderer with HTML + Mermaid support.
-  The CSS animation is optional. If your renderer strips animations, the technical walkthrough remains fully readable.
--->
+# 🛏️ Bedside — Hack The Box Complete Walkthrough
 
-<style>
-:root {
-  --bg: #0b1020;
-  --panel: #111827;
-  --text: #e5e7eb;
-  --muted: #9ca3af;
-  --cyan: #38bdf8;
-  --green: #22c55e;
-  --orange: #fb923c;
-  --red: #ef4444;
-  --purple: #a78bfa;
-  --border: rgba(255,255,255,0.12);
-}
-.htb-hero {
-  padding: 28px;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(56,189,248,.30), transparent 35%),
-    radial-gradient(circle at 85% 15%, rgba(167,139,250,.28), transparent 34%),
-    linear-gradient(135deg, #0b1020, #111827 55%, #0f172a);
-  border: 1px solid var(--border);
-  color: var(--text);
-  box-shadow: 0 18px 50px rgba(0,0,0,.35);
-  overflow: hidden;
-  position: relative;
-}
-.htb-hero:after {
-  content: "";
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  right: -60px;
-  top: -60px;
-  border-radius: 50%;
-  background: conic-gradient(from 180deg, transparent, rgba(56,189,248,.45), rgba(34,197,94,.38), transparent);
-  filter: blur(4px);
-  animation: spin 9s linear infinite;
-}
-.htb-title { font-size: 2.25rem; font-weight: 900; letter-spacing: -0.04em; margin: 0; }
-.htb-subtitle { margin-top: 10px; color: var(--muted); font-size: 1rem; }
-.badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.badge {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.08);
-  border: 1px solid var(--border);
-  color: #dbeafe;
-  font-weight: 700;
-  font-size: .82rem;
-}
-.pulse {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 rgba(34,197,94,.8);
-  animation: pulse 1.8s infinite;
-}
-.attack-card, .tip-card, .warn-card, .fail-card {
-  padding: 14px 16px;
-  border-radius: 12px;
-  margin: 16px 0;
-  background: rgba(17,24,39,.42);
-  border: 1px solid var(--border);
-}
-.attack-card { border-left: 4px solid var(--cyan); }
-.tip-card { border-left: 4px solid var(--green); }
-.warn-card { border-left: 4px solid var(--orange); }
-.fail-card { border-left: 4px solid var(--red); }
-.timeline { counter-reset: step; margin: 20px 0; }
-.timeline-item {
-  counter-increment: step;
-  position: relative;
-  margin: 0 0 14px 0;
-  padding: 12px 16px 12px 52px;
-  border: 1px solid var(--border);
-  background: rgba(17,24,39,.55);
-  border-radius: 14px;
-}
-.timeline-item:before {
-  content: counter(step);
-  position: absolute;
-  left: 14px;
-  top: 12px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #020617;
-  background: linear-gradient(135deg, var(--cyan), var(--green));
-  font-weight: 900;
-}
-@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(34,197,94,.65); }
-  70% { box-shadow: 0 0 0 12px rgba(34,197,94,0); }
-  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-}
-</style>
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Stack](https://img.shields.io/badge/Stack-Apache%20%7C%20Docker%20%7C%20PyTorch-7c3aed?style=flat-square)
+![Attack](https://img.shields.io/badge/Path-pdfminer%20RCE%20%E2%86%92%20LFI%20%E2%86%92%20Pickle%20Privesc-f97316?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Rooted-22c55e?style=flat-square)
 
-<div class="htb-hero">
-  <h1 class="htb-title">Bedside — Hack The Box Complete Walkthrough</h1>
-  <p class="htb-subtitle"><span class="pulse"></span>VHost discovery → pdfminer RCE → container pivot → internal LFI → SSH key theft → PyTorch checkpoint privesc → root.</p>
-  <div class="badge-row">
-    <span class="badge">Linux</span>
-    <span class="badge">Apache</span>
-    <span class="badge">pdfminer.six</span>
-    <span class="badge">Docker</span>
-    <span class="badge">Path Traversal</span>
-    <span class="badge">PyTorch Pickle RCE</span>
-  </div>
-</div>
+> VHost discovery → pdfminer RCE → container pivot → internal LFI → SSH key theft → PyTorch checkpoint privesc → root.
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 - [Executive Summary](#executive-summary)
 - [Attack Chain Map](#attack-chain-map)
@@ -157,9 +45,8 @@ sudo /usr/bin/python3 /opt/trainer/bedside_trainer.py
 
 The trainer auto-loads the newest PyTorch checkpoint from `/datastore/checkpoints/*.pt`. The `developer` user cannot write `/datastore`, but the earlier `datawrangler` container shell can. A malicious checkpoint is placed into `/datastore/checkpoints`, and the trainer loads it as root. The working payload writes a sudoers rule for `developer`, then `sudo -n bash` gives root.
 
-<div class="attack-card">
-<strong>Final result:</strong> root access obtained and <code>/root/root.txt</code> captured.
-</div>
+> [!IMPORTANT]
+> **🏁 Final result:** root access obtained and `/root/root.txt` captured.
 
 ---
 
@@ -167,14 +54,14 @@ The trainer auto-loads the newest PyTorch checkpoint from `/datastore/checkpoint
 
 ```mermaid
 flowchart LR
-    A[Nmap: 22, 80, 3000 filtered] --> B[VHost fuzzing]
+    A["Nmap: 22, 80, 3000 filtered"] --> B[VHost fuzzing]
     B --> C[research.bedside.htb]
     C --> D[Upload portal]
     D --> E[pdfminer.six clue]
     E --> F[CVE-2025-64512 CMap pickle RCE]
     F --> G[datawrangler container shell]
-    G --> H[/datastore shared volume]
-    G --> I[localhost:3000 internal viewer]
+    G --> H["/datastore shared volume"]
+    G --> I["localhost:3000 internal viewer"]
     I --> J[Path traversal / LFI]
     J --> K[Read developer SSH key]
     K --> L[SSH as developer]
@@ -190,15 +77,13 @@ flowchart LR
 
 ## Knowledge Gaps Covered
 
-<div class="timeline">
-  <div class="timeline-item"><strong>Virtual hosts:</strong> One IP can host multiple sites. If only the IP is browsed, hidden apps may be missed.</div>
-  <div class="timeline-item"><strong>Backend workers:</strong> Upload success does not always mean immediate execution. Background parsers often process files after upload.</div>
-  <div class="timeline-item"><strong>Python pickle:</strong> Pickle is not passive data. Deserializing attacker-controlled pickle can execute commands.</div>
-  <div class="timeline-item"><strong>Container pivots:</strong> A Docker shell is usually not the final host shell. Mounted volumes and localhost-only services are key pivots.</div>
-  <div class="timeline-item"><strong>Path traversal:</strong> If a static server mishandles <code>../</code>, files outside the intended web root can be read.</div>
-  <div class="timeline-item"><strong>Sudo exact command matching:</strong> A sudoers rule can allow one exact command only. Extra arguments can force a password prompt.</div>
-  <div class="timeline-item"><strong>ML model security:</strong> PyTorch checkpoints can carry pickle payloads, so model files must be treated as executable content.</div>
-</div>
+1. **Virtual hosts:** One IP can host multiple sites. If only the IP is browsed, hidden apps may be missed.
+2. **Backend workers:** Upload success does not always mean immediate execution. Background parsers often process files after upload.
+3. **Python pickle:** Pickle is not passive data. Deserializing attacker-controlled pickle can execute commands.
+4. **Container pivots:** A Docker shell is usually not the final host shell. Mounted volumes and localhost-only services are key pivots.
+5. **Path traversal:** If a static server mishandles `../`, files outside the intended web root can be read.
+6. **Sudo exact command matching:** A sudoers rule can allow one exact command only. Extra arguments can force a password prompt.
+7. **ML model security:** PyTorch checkpoints can carry pickle payloads, so model files must be treated as executable content.
 
 ---
 
@@ -231,9 +116,8 @@ Add hostname:
 echo "10.129.55.190 bedside.htb" | sudo tee -a /etc/hosts
 ```
 
-<div class="tip-card">
-<strong>Tip:</strong> If a page redirects to a hostname on HTB, add it to <code>/etc/hosts</code> before deeper web enumeration.
-</div>
+> [!TIP]
+> **💡 Tip:** If a page redirects to a hostname on HTB, add it to `/etc/hosts` before deeper web enumeration.
 
 ---
 
@@ -319,9 +203,8 @@ Output included:
 X-Powered-By[pdfminer.six]
 ```
 
-<div class="attack-card">
-<strong>Key observation:</strong> Accepted <code>.gz</code> uploads plus <code>pdfminer.six</code> strongly suggests a CMap pickle deserialization route.
-</div>
+> [!IMPORTANT]
+> **🔎 Key observation:** Accepted `.gz` uploads plus `pdfminer.six` strongly suggests a CMap pickle deserialization route.
 
 ---
 
@@ -555,9 +438,8 @@ for d in /datastore/*; do echo "===== $d ====="; ls -la "$d"; done
 /datastore/staging
 ```
 
-<div class="tip-card">
-<strong>Tip:</strong> Shared mounts are major pivot points. Here, <code>datawrangler</code> can write to <code>/datastore</code>, which later controls root's checkpoint load path.
-</div>
+> [!TIP]
+> **💡 Tip:** Shared mounts are major pivot points. Here, `datawrangler` can write to `/datastore`, which later controls root's checkpoint load path.
 
 ---
 
@@ -687,9 +569,8 @@ Captured:
 09d1dde15678094a16bb20ccde92282b
 ```
 
-<div class="warn-card">
-<strong>Publishing note:</strong> Redact flags before posting publicly.
-</div>
+> [!WARNING]
+> **⚠️ Publishing note:** Redact flags before posting publicly.
 
 ---
 
@@ -810,9 +691,8 @@ Still showed:
 uid=1000(developer) gid=1000(developer)
 ```
 
-<div class="fail-card">
-<strong>Lesson:</strong> The payload executed, but SUID was neutralized. Use a sudoers payload instead.
-</div>
+> [!CAUTION]
+> **🛑 Lesson:** The payload executed, but SUID was neutralized. Use a sudoers payload instead.
 
 ### Final Working Payload
 
@@ -1029,7 +909,6 @@ user.txt: 09d1dde15678094a16bb20ccde92282b
 root.txt: 540ebbd698b37de9a883c79af148dd1f
 ```
 
-<div class="htb-hero">
-  <h1 class="htb-title">Rooted.</h1>
-  <p class="htb-subtitle"><span class="pulse"></span>Bedside exploitation complete: parser RCE, internal LFI, SSH pivot, ML checkpoint deserialization privesc.</p>
-</div>
+> [!TIP]
+> **🏁 Rooted.**  
+> Bedside exploitation complete: parser RCE, internal LFI, SSH pivot, ML checkpoint deserialization privesc.

@@ -1,5 +1,10 @@
 # 🧾 JobApplicant — HTB Sherlock Write-up
 
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box%20Sherlocks-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-DFIR%20%2F%20Incident%20Response-0ea5e9?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-IIS%20%7C%20NTFS%20%7C%20AD%20CS%20%7C%20Golden%20Ticket-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
 > **Category:** Digital Forensics / Incident Response  
 > **Platform:** Hack The Box Sherlocks  
 > **Scenario:** Compromised job-application portal → web shell → Kerberoasting → AD CS abuse → DCSync → Golden Ticket  
@@ -9,7 +14,7 @@
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 1. [Scenario Summary](#scenario-summary)
 2. [Final Answers](#final-answers)
@@ -93,7 +98,7 @@ flowchart TD
     C --> D[Server stores payload as Resume9 UUID.pdf]
     D --> E[Uploads web.config]
     E --> F[PDF extension becomes executable as web shell]
-    F --> G[Browses C:\Shares\ResumeReview]
+    F --> G["Browses C:\Shares\ResumeReview"]
     G --> H[Retrieves certificate and candidate files]
     F --> I[Uploads 8619.exe for remote access]
     I --> J[Uploads r.exe]

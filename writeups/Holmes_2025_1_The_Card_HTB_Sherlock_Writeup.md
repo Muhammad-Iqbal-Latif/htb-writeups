@@ -22,7 +22,13 @@ created: 2026-06-24
 
 # 🕵️ HTB Sherlock — Holmes 2025 1: The Card
 
-> [!summary]
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box%20Sherlock-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-DFIR%20%2F%20CTI%20%2F%20Web%20Logs-0ea5e9?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Easy-22c55e?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
+> [!NOTE]
+> **📋 Summary**  
 > This Sherlock follows a threat actor who leaves a recurring digital calling card: **`4A4D`**.  
 > The investigation begins with web access logs, pivots into WAF/application logs, then moves into CTI graph analysis, malware hash analysis, C2 enrichment, and exposed infrastructure scanning.
 
@@ -48,7 +54,7 @@ created: 2026-06-24
 ```mermaid
 flowchart TD
     A[access.log] --> B[Find first suspicious User-Agent]
-    B --> C[Identify attacker IP: 121.36.37.224]
+    B --> C["Identify attacker IP: 121.36.37.224"]
     C --> D[application.log]
     D --> E[RCE through /api/v2/debug/exec]
     E --> F[Web shell deployed]
@@ -68,7 +74,7 @@ flowchart TD
 
 ## 3. Final Answer Key
 
-> [!important]
+> [!IMPORTANT]
 > This table is the compact submission reference. The sections below explain how each answer was derived.
 
 | # | Question Theme | Answer |
@@ -86,7 +92,7 @@ flowchart TD
 | 11 | Organization for C2 IP | `CogWork-1 Networks` |
 | 12 | Cryptic service banner | **GUI-only value — add your exact solved banner here** |
 
-> [!note]
+> [!NOTE]
 > The cryptic banner was not captured in the chat evidence. Do **not** invent it in a final report. Add the exact value from the CogNet Scanner service details panel if you want a fully complete personal writeup.
 
 ---
@@ -857,7 +863,7 @@ A high number of exposed services increases attack surface and gives investigato
 
 # 13. Lessons Learned
 
-> [!tip]
+> [!TIP]
 > The main trick in this Sherlock was following the same indicator across different evidence sources.
 
 Key lessons:
@@ -934,5 +940,6 @@ Organization:       CogWork-1 Networks
 
 ## End
 
-> [!quote]
+> [!NOTE]
+> **💬 Key Takeaway**  
 > In this Sherlock, the strongest evidence was not one log line. It was the repeated pattern: **`4A4D`** appearing across recon, web shell, exfiltration, malware, C2, and campaign infrastructure.

@@ -1,4 +1,10 @@
-# HTB Reactor Writeup
+# ⚛️ HTB Reactor Writeup
+
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Linux-0ea5e9?style=flat-square&logo=linux&logoColor=white)
+![Stack](https://img.shields.io/badge/Stack-Next.js%2015.0.3%20%7C%20Node.js-7c3aed?style=flat-square)
+![CVE](https://img.shields.io/badge/CVE-2025--55182-ef4444?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
 
 > **Platform:** Hack The Box  
 > **Machine:** Reactor  
@@ -10,7 +16,7 @@
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 - [1. Overview](#1-overview)
 - [2. Attack Chain Summary](#2-attack-chain-summary)
@@ -51,7 +57,7 @@ Privilege escalation was achieved by abusing a **root-owned Node.js process** ru
 ```mermaid
 flowchart TD
     A[Nmap Scan] --> B[Port 3000 Next.js App]
-    B --> C[Wappalyzer: Next.js 15.0.3]
+    B --> C["Wappalyzer: Next.js 15.0.3"]
     C --> D[Nuclei confirms CVE-2025-55182]
     D --> E[React2Shell RCE]
     E --> F[Shell as node]
@@ -59,7 +65,7 @@ flowchart TD
     G --> H[Dump SQLite DB]
     H --> I[Crack engineer MD5 hash]
     I --> J[SSH as engineer]
-    J --> K[Find root Node inspector on 127.0.0.1:9229]
+    J --> K["Find root Node inspector on 127.0.0.1:9229"]
     K --> L[Attach using node inspect]
     L --> M[Execute commands as root]
     M --> N[Read root flag, redacted]
@@ -1047,6 +1053,6 @@ This machine taught several useful lessons:
 
 ---
 
-> [!SUCCESS]
-> Machine completed. Flags are intentionally omitted.
+> [!TIP]
+> **✅ Machine completed.** Flags are intentionally omitted.
 

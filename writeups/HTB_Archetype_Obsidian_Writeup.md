@@ -21,7 +21,14 @@ created: 2026-06-24
 
 # 🧩 HTB Archetype — Complete Obsidian Notes
 
-> [!abstract] Summary  
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![OS](https://img.shields.io/badge/OS-Windows-0ea5e9?style=flat-square&logo=windows&logoColor=white)
+![Difficulty](https://img.shields.io/badge/Difficulty-Starting%20Point%20%2F%20Easy-22c55e?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-SMB%20%7C%20MSSQL%20%7C%20xp__cmdshell%20%7C%20PsExec-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
+> [!NOTE]
+> **📋 Summary**  
 > **Archetype** is a Windows machine focused on basic real-world misconfigurations:
 >  
 > - Anonymous SMB access
@@ -51,8 +58,8 @@ created: 2026-06-24
 
 ```mermaid
 flowchart TD
-    A[Start: Target IP 10.129.60.219] --> B[Enumerate SMB Shares]
-    B --> C[Find non-admin SMB share: backups]
+    A["Start: Target IP 10.129.60.219"] --> B[Enumerate SMB Shares]
+    B --> C["Find non-admin SMB share: backups"]
     C --> D[Download prod.dtsConfig]
     D --> E[Extract MSSQL credentials]
     E --> F[Login to MSSQL with mssqlclient.py]
@@ -91,7 +98,8 @@ Useful options:
 sudo nmap -p- --min-rate 5000 -oA nmap/allports 10.129.60.219
 ```
 
-> [!tip] Why scan all ports?  
+> [!TIP]
+> **💡 Why scan all ports?**  
 > The first scan checks common ports only. A full scan ensures no high-numbered service is missed.
 
 ---
@@ -136,7 +144,8 @@ backups
 | `IPC$` | Inter-process communication share |
 | `backups` | Custom accessible share |
 
-> [!important] Key idea  
+> [!IMPORTANT]
+> **🔑 Key idea**  
 > In Windows, shares ending in `$` are usually hidden administrative shares. A custom share without `$`, like `backups`, is more likely to contain useful files.
 
 ---
@@ -200,7 +209,8 @@ Password: M3g4c0rp123
 
 ## 6.3 What is a `.dtsConfig` File?
 
-> [!note] Concept  
+> [!NOTE]
+> **📘 Concept**  
 > `.dtsConfig` files are configuration files used by SQL Server Integration Services packages.  
 > They may store connection strings, database names, usernames, and sometimes passwords.
 
@@ -291,7 +301,8 @@ This confirmed Microsoft SQL Server 2017 on Windows Server 2019.
 
 ## 9.1 What is `xp_cmdshell`?
 
-> [!important] Concept  
+> [!IMPORTANT]
+> **📘 Concept**  
 > `xp_cmdshell` is a Microsoft SQL Server extended stored procedure that allows SQL Server to run operating system commands.
 
 Example:
@@ -379,7 +390,8 @@ Result:
 <USER_FLAG_REDACTED>
 ```
 
-> [!success] Learning point  
+> [!TIP]
+> **✅ Learning point**  
 > We did not need an interactive reverse shell to get the user flag.  
 > MSSQL command execution was enough.
 
@@ -401,7 +413,8 @@ SeImpersonatePrivilege        Enabled
 
 ## 11.2 What is `SeImpersonatePrivilege`?
 
-> [!note] Concept  
+> [!NOTE]
+> **📘 Concept**  
 > `SeImpersonatePrivilege` allows a process to impersonate another security context after authentication.  
 > On many Windows machines, this can be abused with techniques such as Potato-family attacks if conditions are suitable.
 
@@ -442,7 +455,8 @@ This file revealed the Administrator password.
 
 ## 12.3 What is `ConsoleHost_history.txt`?
 
-> [!important] Concept  
+> [!IMPORTANT]
+> **📘 Concept**  
 > `ConsoleHost_history.txt` stores PowerShell command history for a user.  
 > If a user typed passwords, administrative commands, or sensitive paths into PowerShell, they may be saved here.
 
@@ -778,7 +792,8 @@ NT AUTHORITY\SYSTEM
 
 # 20. Lessons Learned
 
-> [!success] Main Lessons  
+> [!TIP]
+> **✅ Main Lessons**  
 > - Always enumerate SMB shares carefully.  
 > - Non-admin shares may contain sensitive files.  
 > - Configuration files often leak credentials.  
@@ -903,5 +918,6 @@ SMB anonymous access
 
 ## End
 
-> [!done] Machine completed  
+> [!TIP]
+> **🏁 Machine completed**  
 > This box teaches the importance of enumeration, credential hunting, and understanding how one small misconfiguration can become full system compromise.

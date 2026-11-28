@@ -1,138 +1,21 @@
-<!--
-  Plug & Pray HTB write-up
-  Best viewed in: VS Code Markdown Preview, Obsidian, Typora, or any Markdown renderer that supports HTML + Mermaid.
-  GitHub may strip some inline CSS animations, but the technical content remains readable.
--->
+# 🔌 Hack The Box — Plug & Pray
 
-<style>
-:root {
-  --bg: #0f172a;
-  --panel: #111827;
-  --panel2: #1f2937;
-  --text: #e5e7eb;
-  --muted: #9ca3af;
-  --green: #22c55e;
-  --cyan: #38bdf8;
-  --orange: #fb923c;
-  --red: #ef4444;
-  --purple: #a78bfa;
-  --yellow: #facc15;
-}
+![Category](https://img.shields.io/badge/Category-Hardware%20%2F%20IoT-0ea5e9?style=flat-square)
+![Protocol](https://img.shields.io/badge/Protocol-UPnP%20%2B%20SOAP-7c3aed?style=flat-square)
+![Bug 1](https://img.shields.io/badge/Bug%201-Credential%20Exposure-f97316?style=flat-square)
+![Bug 2](https://img.shields.io/badge/Bug%202-Command%20Injection-ef4444?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Flag%20Captured-22c55e?style=flat-square)
 
-.hero {
-  background: linear-gradient(135deg, #0f172a 0%, #111827 45%, #172554 100%);
-  color: var(--text);
-  padding: 28px;
-  border-radius: 18px;
-  border: 1px solid rgba(56,189,248,.35);
-  box-shadow: 0 16px 36px rgba(0,0,0,.25);
-}
-.hero h1 { margin: 0; font-size: 2.15rem; letter-spacing: .4px; }
-.hero p { color: var(--muted); font-size: 1.05rem; }
-.badge {
-  display: inline-block;
-  margin: 4px 6px 4px 0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: .85rem;
-  font-weight: 700;
-  color: #020617;
-}
-.badge-blue { background: var(--cyan); }
-.badge-green { background: var(--green); }
-.badge-orange { background: var(--orange); }
-.badge-purple { background: var(--purple); }
-.badge-red { background: var(--red); color: white; }
+> A beginner-friendly hardware/IoT write-up showing how a fake cable gateway leaked credentials through UPnP and allowed command injection through a diagnostic SOAP endpoint.
 
-.callout {
-  border-left: 5px solid var(--cyan);
-  background: #f8fafc;
-  padding: 14px 16px;
-  margin: 16px 0;
-  border-radius: 10px;
-}
-.callout strong { color: #0f172a; }
-.callout.warning { border-left-color: var(--orange); background: #fff7ed; }
-.callout.danger { border-left-color: var(--red); background: #fef2f2; }
-.callout.success { border-left-color: var(--green); background: #f0fdf4; }
-.callout.purple { border-left-color: var(--purple); background: #faf5ff; }
-
-@keyframes pulseGlow {
-  0%   { box-shadow: 0 0 0 rgba(56,189,248,0); transform: translateY(0); }
-  50%  { box-shadow: 0 0 26px rgba(56,189,248,.45); transform: translateY(-2px); }
-  100% { box-shadow: 0 0 0 rgba(56,189,248,0); transform: translateY(0); }
-}
-@keyframes moveLine {
-  from { background-position: 0 0; }
-  to   { background-position: 48px 0; }
-}
-.attack-strip {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin: 20px 0;
-}
-.step-node {
-  background: #0f172a;
-  color: #e5e7eb;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(56,189,248,.45);
-  animation: pulseGlow 2.8s infinite ease-in-out;
-  min-width: 142px;
-  text-align: center;
-  font-weight: 700;
-}
-.arrow {
-  width: 64px;
-  height: 7px;
-  border-radius: 999px;
-  background: repeating-linear-gradient(90deg, #38bdf8 0, #38bdf8 14px, #172554 14px, #172554 24px);
-  background-size: 48px 7px;
-  animation: moveLine 1s linear infinite;
-}
-.kbd {
-  background: #111827;
-  color: #f8fafc;
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-table { width: 100%; border-collapse: collapse; }
-th { background: #111827; color: #f8fafc; }
-td, th { padding: 10px; border: 1px solid #d1d5db; }
-tr:nth-child(even) { background: #f9fafb; }
-code { white-space: pre-wrap; }
-</style>
-
-<div class="hero">
-  <h1>Hack The Box — Plug & Pray</h1>
-  <p>A beginner-friendly hardware/IoT write-up showing how a fake cable gateway leaked credentials through UPnP and allowed command injection through a diagnostic SOAP endpoint.</p>
-  <span class="badge badge-blue">Category: Hardware / IoT</span>
-  <span class="badge badge-purple">Protocol: UPnP + SOAP</span>
-  <span class="badge badge-orange">Bug 1: Credential Exposure</span>
-  <span class="badge badge-red">Bug 2: Command Injection</span>
-  <span class="badge badge-green">Flag Captured</span>
-</div>
-
-<br>
-
-<div class="attack-strip">
-  <div class="step-node">1. Discover XML</div>
-  <div class="arrow"></div>
-  <div class="step-node">2. Enumerate SOAP</div>
-  <div class="arrow"></div>
-  <div class="step-node">3. Leak Password</div>
-  <div class="arrow"></div>
-  <div class="step-node">4. Use X-Diag-Key</div>
-  <div class="arrow"></div>
-  <div class="step-node">5. Inject Command</div>
-</div>
+```mermaid
+flowchart LR
+    S1["1. Discover XML"] --> S2["2. Enumerate SOAP"] --> S3["3. Leak Password"] --> S4["4. Use X-Diag-Key"] --> S5["5. Inject Command"]
+```
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 1. [Challenge Summary](#1-challenge-summary)
 2. [What the Challenge Is Really About](#2-what-the-challenge-is-really-about)
@@ -165,9 +48,8 @@ code { white-space: pre-wrap; }
 | Final Bug Chain | UPnP credential leak → diagnostic key reuse → command injection |
 | Flag | `HTB{d0b1c6ce0d56006022c51977ab8bea69}` |
 
-<div class="callout success">
-<strong>One-line summary:</strong> The router exposed a UPnP service that leaked a password. That password was also accepted as a diagnostic key. With that key, the diagnostic network-test feature could be abused for command injection and the flag was read from the server.
-</div>
+> [!TIP]
+> **✅ One-line summary:** The router exposed a UPnP service that leaked a password. That password was also accepted as a diagnostic key. With that key, the diagnostic network-test feature could be abused for command injection and the flag was read from the server.
 
 ---
 
@@ -188,9 +70,8 @@ But none of the buttons actually work. That is intentional.
 
 The actual challenge is not about clicking the web UI. The web page is a decoy. The real attack surface is the **UPnP device description XML** exposed at the bottom of the page.
 
-<div class="callout purple">
-<strong>Important idea:</strong> In IoT and embedded-device challenges, the normal web page may be boring. The useful vulnerability is often in a service descriptor, debug endpoint, firmware file, serial output, or device-management protocol.
-</div>
+> [!IMPORTANT]
+> **💡 Important idea:** In IoT and embedded-device challenges, the normal web page may be boring. The useful vulnerability is often in a service descriptor, debug endpoint, firmware file, serial output, or device-management protocol.
 
 ---
 
@@ -375,9 +256,8 @@ GetUserName
 GetPassword
 ```
 
-<div class="callout warning">
-<strong>Suspicious finding:</strong> `GetUserName` and `GetPassword` are not normal actions that should be exposed unauthenticated through a WAN/IP UPnP service. A router leaking credentials through SOAP is a serious design flaw.
-</div>
+> [!WARNING]
+> **⚠️ Suspicious finding:** `GetUserName` and `GetPassword` are not normal actions that should be exposed unauthenticated through a WAN/IP UPnP service. A router leaking credentials through SOAP is a serious design flaw.
 
 ---
 
@@ -447,9 +327,8 @@ Username: vortex_isp_admin
 Password: Gx3000@ISP#2024
 ```
 
-<div class="callout danger">
-<strong>Security issue:</strong> The device exposed administrative/ISP credentials through a publicly reachable UPnP SOAP action. Even if the web login page is not functional, sensitive data is already compromised.
-</div>
+> [!CAUTION]
+> **🚨 Security issue:** The device exposed administrative/ISP credentials through a publicly reachable UPnP SOAP action. Even if the web login page is not functional, sensitive data is already compromised.
 
 ---
 
@@ -601,9 +480,8 @@ cat: /flag: No such file or directory
 </TestResult>
 ```
 
-<div class="callout success">
-<strong>Flag:</strong> <code>HTB{d0b1c6ce0d56006022c51977ab8bea69}</code>
-</div>
+> [!TIP]
+> **🏁 Flag:** `HTB{d0b1c6ce0d56006022c51977ab8bea69}`
 
 ---
 
@@ -611,11 +489,11 @@ cat: /flag: No such file or directory
 
 ```mermaid
 flowchart LR
-    A[Visit Router Web UI] --> B[Find /rootDesc.xml]
+    A[Visit Router Web UI] --> B["Find /rootDesc.xml"]
     B --> C[Identify UPnP Services]
     C --> D[Download WANIPCn.xml]
     D --> E[Find GetUserName / GetPassword]
-    E --> F[Leak Password: Gx3000@ISP#2024]
+    E --> F["Leak Password: Gx3000@ISP#2024"]
     F --> G[Use Password as X-Diag-Key]
     G --> H[Call RunNetworkTest]
     H --> I[Inject TargetHost]
@@ -637,11 +515,11 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    Root[/rootDesc.xml/] --> WAN[/WANIPCn.xml/]
-    Root --> DIAG[/diag.xml/]
+    Root["/rootDesc.xml"] --> WAN["/WANIPCn.xml"]
+    Root --> DIAG["/diag.xml"]
 
-    WAN --> IPCTL[/ctl/IPConn/]
-    DIAG --> DIAGCTL[/ctl/Diag/]
+    WAN --> IPCTL["/ctl/IPConn"]
+    DIAG --> DIAGCTL["/ctl/Diag"]
 
     IPCTL --> A1[GetExternalIPAddress]
     IPCTL --> A2[GetUserName]
@@ -738,9 +616,8 @@ This validates that the input is actually an IP address before running anything.
 | Sensitive diagnostic output | Avoid returning raw command output to users |
 | No rate limiting/logging | Add audit logs and alerting for diagnostic abuse |
 
-<div class="callout warning">
-<strong>Real-world note:</strong> On actual routers, UPnP should usually not be exposed to the internet. UPnP was mainly designed for local-network convenience, not public WAN access.
-</div>
+> [!WARNING]
+> **⚠️ Real-world note:** On actual routers, UPnP should usually not be exposed to the internet. UPnP was mainly designed for local-network convenience, not public WAN access.
 
 ---
 
@@ -794,9 +671,8 @@ HTB{d0b1c6ce0d56006022c51977ab8bea69}
 11. Capture HTB flag.
 ```
 
-<div class="callout success">
-<strong>Challenge completed:</strong> <code>HTB{d0b1c6ce0d56006022c51977ab8bea69}</code>
-</div>
+> [!TIP]
+> **✅ Challenge completed:** `HTB{d0b1c6ce0d56006022c51977ab8bea69}`
 
 ---
 

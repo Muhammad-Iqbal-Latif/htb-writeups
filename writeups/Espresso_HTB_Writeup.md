@@ -1,5 +1,10 @@
 # ☕ Espresso, Firmware Reverse Engineering Writeup
 
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-Reverse%20Engineering%20%2F%20Firmware-0ea5e9?style=flat-square)
+![Target](https://img.shields.io/badge/Target-ESP32%20firmware.bin-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
+
 > **Challenge name:** Espresso  
 > **Category:** Reverse Engineering / Firmware  
 > **Given file:** `firmware.bin`  
@@ -679,7 +684,7 @@ Use this checklist for future firmware reversing challenges.
 
 ---
 
-## 16. Final Takeaway
+## 16. 🏁 Final Takeaway
 
 The main lesson from Espresso is that firmware challenges often require understanding both the file format and the CPU code. The firmware tried to hide the flag behind a hardware or emulation-themed message, but the actual protection was a simple XOR routine.
 
@@ -689,8 +694,9 @@ Once the ESP32 image layout was understood, the solution became straightforward:
 Find encrypted bytes -> identify XOR key -> decrypt -> recover flag
 ```
 
-Final flag:
-
-```text
-HTB{3mul4ting_hw_is_s0_c00l!!!}
-```
+> [!TIP]
+> **🏁 Final flag:**
+>
+> ```text
+> HTB{3mul4ting_hw_is_s0_c00l!!!}
+> ```

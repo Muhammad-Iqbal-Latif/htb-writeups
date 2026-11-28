@@ -1,12 +1,19 @@
-# Hack The Box Hardware Challenge: Prison Escape
+# 🚨 Hack The Box Hardware Challenge: Prison Escape
+
+![Platform](https://img.shields.io/badge/Platform-Hack%20The%20Box-9fef00?style=flat-square&logo=hackthebox&logoColor=0b121f)
+![Category](https://img.shields.io/badge/Category-Hardware%20%2F%20RF%20Protocol-0ea5e9?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-Omega%20Protocol%20%7C%20CRC16%20%7C%20Packet%20Crafting-7c3aed?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Solved-22c55e?style=flat-square)
 
 > **Challenge type:** Hardware / RF Protocol / Packet Crafting  
-> **Difficulty focus:** Reading documentation, mapping devices, understanding packet structure, calculating CRC, and sending valid RF messages through a web transmitter  
-> **Flag policy:** The final flag is intentionally redacted in this writeup. Do not publish live HTB flags in public reports.
+> **Difficulty focus:** Reading documentation, mapping devices, understanding packet structure, calculating CRC, and sending valid RF messages through a web transmitter
+
+> [!IMPORTANT]
+> **🚩 Flag policy:** The final flag is intentionally redacted in this writeup. Do not publish live HTB flags in public reports.
 
 ---
 
-## 1. Executive Summary
+## 📌 1. Executive Summary
 
 The **Prison Escape** challenge simulates an RF-based smart prison security system. The prison uses alarms, door sensors, laser sensors, and a drone-based RF transmitter. The goal is to disable or bypass the security controls so the captured agent can escape through the emergency exit.
 
@@ -16,7 +23,7 @@ The correct approach is **not** to turn the lasers off. The Omega document state
 
 ---
 
-## 2. Files Provided
+## 🗂️ 2. Files Provided
 
 The challenge provided a ZIP archive containing two important files:
 
@@ -69,7 +76,7 @@ This was not the main vulnerability. It only showed that the target service was 
 
 ---
 
-## 4. Web Interface Overview
+## 📡 4. Web Interface Overview
 
 The website exposes an RF transmitter with four fields:
 
@@ -709,7 +716,7 @@ Transmit each packet from the browser interface.
 
 ---
 
-## 23. Appendix: Final Packets Only
+## 📦 23. Appendix: Final Packets Only
 
 ```text
 AAAAAAAA6978162100A1F12906
