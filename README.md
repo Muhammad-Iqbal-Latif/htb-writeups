@@ -3,7 +3,7 @@
 A collection of Hack The Box writeups maintained in Markdown.
 
 
-## Writeups (24)
+## Writeups (23)
 
 | Writeup | Source folder |
 | --- | --- |
@@ -19,7 +19,6 @@ A collection of Hack The Box writeups maintained in Markdown.
 | [HTB Survival of the Fittest Obsidian FIXED(1)](writeups/HTB_Survival_of_the_Fittest_Obsidian_FIXED%281%29.md) | HTB |
 | [Helix Complete Writeup](writeups/Helix_Complete_Writeup.md) | HTB |
 | [Holmes 2025 1 The Card HTB Sherlock Writeup](writeups/Holmes_2025_1_The_Card_HTB_Sherlock_Writeup.md) | HTB |
-| [Iqbal Horizontal Portfolio COMPLETE SOURCE](writeups/Iqbal_Horizontal_Portfolio_COMPLETE_SOURCE.md) | HTB |
 | [JobApplicant HTB Sherlock Writeup](writeups/JobApplicant_HTB_Sherlock_Writeup.md) | HTB |
 | [Kobold HTB Writeup](writeups/Kobold_HTB_Writeup.md) | HTB |
 | [Makesense HTB Writeup](writeups/Makesense_HTB_Writeup.md) | HTB |
